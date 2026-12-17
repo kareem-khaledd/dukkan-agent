@@ -28,7 +28,11 @@ def make_model(env_var: str = "DUKKAN_MODEL"):
     ADK accepts a bare Gemini ID ("gemini-flash-latest"); LiteLLM needs the
     provider prefix ("gemini/gemini-flash-latest") and the key passed in.
     """
+    import litellm
     from langchain_litellm import ChatLiteLLM
+
+    # Some models (e.g. gemini-3.5-flash-lite) reject temperature: drop unsupported params instead of failing.
+    litellm.drop_params = True
 
     model_id = config.model_name(env_var)
     kwargs = {"temperature": 0}
